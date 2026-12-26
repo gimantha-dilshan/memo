@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Gallery colours. Neutral surfaces so photos keep their own colour. */
+:root {
+  --bg: #f6f7f6;
+  --surface: #ffffff;
+  --raised: #eaeeec;
+  --ink: #141817;
+  --muted: #56605d;
+  --line: #dde2e0;
+  --paper: #ffffff;
+  --accent: #0f6b62;
+  --on-accent: #ffffff;
+  --danger: #b42318;
+  --on-danger: #ffffff;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1110;
+  --surface: #171b1a;
+  --raised: #222827;
+  --ink: #eef2f0;
+  --muted: #9ba6a2;
+  --line: #29302e;
+  --paper: #3d4643;
+  --accent: #5ec8b8;
+  --on-accent: #06201c;
+  --danger: #ff8a7e;
+  --on-danger: #2a0704;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold transition-colors disabled:cursor-default disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-accent text-on-accent hover:opacity-90; }
+  .btn-quiet { @apply bg-raised text-ink hover:bg-line; }
+  .btn-danger { @apply bg-danger text-on-danger hover:opacity-90; }
+  .icon-btn {
+    @apply inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-raised disabled:opacity-40;
+  }
+  /* A photo print: white paper around a picture. */
+  .print {
+    background: var(--paper);
+    padding: 3.5%;
+    border-radius: 9%/9%;
+    box-shadow: 0 1px 3px rgb(20 24 23 / 0.12), 0 12px 26px -12px rgb(20 24 23 / 0.38);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .print-photo {
+    @apply block size-full overflow-hidden bg-raised;
+    border-radius: 6.5%/6.5%;
+  }
+  .tab-icon {
+    @apply grid h-8 w-14 place-items-center rounded-full transition-colors group-aria-[current]/tab:bg-accent/15;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-xl border border-line bg-surface px-4 text-base text-ink outline-none focus:border-accent;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+.dialog-in { animation: rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fade-in { animation: fade 0.25s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .print { transition: none; }
+  .dialog-in, .fade-in { animation: none; }
+}

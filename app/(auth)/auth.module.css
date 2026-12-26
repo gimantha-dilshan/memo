@@ -1,0 +1,118 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+  background: #fdfdfb;
+  color: #17171b;
+  color-scheme: light;
+  font-family: var(--font-figtree), sans-serif;
+}
+
+.header { padding: 24px 40px 0; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -8px;
+  font-size: 28px;
+  font-weight: 740;
+  letter-spacing: -0.055em;
+}
+
+.tip {
+  max-width: 25rem;
+  font-size: 15px;
+  text-align: center;
+  color: #40514e;
+  margin-bottom: 20px;
+}
+
+.form {
+  flex-direction: column;
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Bottom space balances the logo row, so the form sits mid-screen */
+  padding: 32px 40px 104px;
+}
+
+/* ── Photo side ── */
+.photos {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  position: sticky;
+  top: 16px;
+  height: calc(100dvh - 32px);
+  margin: 16px 16px 16px 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #d9f1eb;
+}
+.pile {
+  position: relative;
+  width: min(88%, 82dvh);
+  aspect-ratio: 1;
+}
+.print {
+  position: absolute;
+  padding: 10px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 2px 5px #241d1614, 0 18px 36px -12px #241d1640;
+}
+.print img {
+  background: #e5f4ef;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.print:nth-child(1) { width: 56%; aspect-ratio: 1.18; left: 0; top: 4%; rotate: -7deg; }
+.print:nth-child(2) { width: 41%; aspect-ratio: 0.86; right: 0; top: 14%; rotate: 6deg; }
+.print:nth-child(3) { width: 43%; aspect-ratio: 0.98; left: 5%; bottom: 3%; rotate: 5deg; }
+.print:nth-child(4) { width: 50%; aspect-ratio: 1.2; right: 1%; bottom: 0; rotate: -5deg; }
+
+/* ── Tablet and phone: prints become a small row over the form ── */
+@media (max-width: 900px) {
+  .page { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+  .header { padding: 14px 24px 0; }
+  .brand { font-size: 24px; }
+  .brand img { width: 30px; height: 30px; }
+  .photos {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+    height: auto;
+    margin: 20px 0 0;
+    padding-block: 10px;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+  }
+  .pile { display: flex; justify-content: center; width: auto; aspect-ratio: auto; }
+  .print:nth-child(n) {
+    position: relative;
+    inset: auto;
+    width: 84px;
+    aspect-ratio: 0.95;
+    margin-inline: -4px;
+    padding: 5px;
+    border-radius: 14px;
+  }
+  .print img { border-radius: 9px; }
+  .print:nth-child(even) { top: 8px; }
+  .form { justify-content: flex-start; padding: 28px 24px 40px; }
+}
+
+@media (min-width: 600px) and (max-width: 900px) and (min-height: 900px) {
+  .photos { margin-top: 9dvh; }
+}
+
+/* Short phones: form first */
+@media (max-width: 900px) and (max-height: 700px) {
+  .photos { display: none; }
+}

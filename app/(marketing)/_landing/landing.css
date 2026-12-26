@@ -1,0 +1,256 @@
+/* ============================================================
+   Landing Page Styles
+   Standalone styles scoped to .landing-root
+   ============================================================ */
+
+/* ── CSS Variables ── */
+.landing-root {
+  --ink: #17171b;
+  --accent: #0f7669;
+  --line: #e4e3e8;
+  color: var(--ink);
+  background: #fdfdfb;
+  font-family: var(--font-figtree), sans-serif;
+  color-scheme: light;
+  overflow: clip;
+
+  /* ── Container ── */
+  .wrap { width: min(88%, 1200px); margin-inline: auto; }
+  main .wrap { width: min(86%, 1060px); }
+
+  /* ── Buttons ── */
+  button, summary { cursor: pointer; }
+  a:hover { color: var(--accent); }
+  .pill {
+    display: inline-flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+    padding: 11px 23px;
+    background: var(--ink);
+    color: white;
+    font-weight: 600;
+    transition: transform .2s, background .2s;
+  }
+  .primary { padding: 15px 26px; font-size: 18px; margin-top: 30px; }
+  .pill:hover { color: white; background: var(--accent); transform: translateY(-2px); }
+
+  /* ── Section Shared ── */
+  h1, h2 { font-weight: 620; line-height: 1.02; letter-spacing: -.058em; text-wrap: balance; }
+  h2 { font-size: clamp(38px, 4.4vw, 62px); }
+  p { font-size: 19px; color: #595961; line-height: 1.5; }
+  h2 + p { margin-top: 24px; }
+  .split, .spread {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 9%;
+    padding-block: clamp(64px, 9vw, 130px);
+  }
+
+  /* ── NAV ── */
+  nav, footer, .memo-brand, .memo-links, .account {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-weight: 540;
+  }
+  nav, footer { justify-content: space-between; padding-block: 22px; }
+  .memo-brand { gap: 9px; font-weight: 740; font-size: 30px; letter-spacing: -.055em; }
+  .memo-links { margin-left: 6%; gap: 38px; }
+  .account { gap: 24px; }
+
+  /* ── HERO ── */
+  .intro {
+    text-align: center;
+    position: relative;
+    max-width: 1550px;
+    margin: auto;
+    padding-top: clamp(60px, 5.8vw, 98px);
+  }
+  h1 { font-size: min(6.15vw, 95px); }
+  h1 span { position: relative; white-space: nowrap; }
+  h1 svg { position: absolute; width: 98%; height: .21em; bottom: -.065em; left: 0; fill: var(--accent); }
+  .intro p { margin: 34px auto 0; max-width: min(48%, 520px); font-size: 20px; text-wrap: balance; }
+  .prints button {
+    position: absolute;
+    width: 15%;
+    aspect-ratio: 1.12;
+    padding: clamp(4px, .52vw, 8px);
+    background: white;
+    border-radius: 8%;
+    box-shadow: 0 2px 5px #241d1614, 0 14px 30px -8px #241d162c;
+    transition: transform .3s;
+    cursor: zoom-in;
+  }
+  .prints img { width: 100%; height: 100%; object-fit: cover; border-radius: 5%; }
+  .prints button:nth-child(1) { left: 6.4%; top: min(5vw, 78px); rotate: -12deg; }
+  .prints button:nth-child(2) { left: 12%; top: min(20vw,310px); rotate: 9deg; width: 12%; aspect-ratio: .87; }
+  .prints button:nth-child(3) { right: 6.4%; top: min(5vw, 78px); rotate: 11deg; }
+  .prints button:nth-child(4) { right: 11%; top: min(20vw,310px); rotate: -9deg; width: 13%; aspect-ratio: 1; }
+  .prints button:is(:hover,:focus-visible) { transform: scale(1.07); z-index: 1; }
+
+  /* ── SCREENSHOT ── */
+  .first-time {
+    display: block;
+    width: fit-content;
+    margin: 16px auto 0;
+    font-size: 15px;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .view-switch {
+    display: inline-flex;
+    margin: clamp(60px, 6vw, 100px) auto 18px;
+    padding: 4px;
+    border-radius: 40px;
+    background: #e9eeec;
+  }
+  .view-switch button { padding: 8px 24px; border-radius: inherit; font-weight: 600; }
+  .view-switch [aria-pressed=true] { background: white; box-shadow: 0 1px 5px #10282020; }
+  .demo {
+    display: block;
+    position: relative;
+    width: min(79%,1080px);
+    margin: auto;
+    padding: 8px;
+    border: 1px solid #16152a16;
+    background: #ececef;
+    border-radius: 24px;
+    box-shadow: 0 24px 65px -25px #28214350;
+    cursor: zoom-in;
+  }
+
+  .demo > svg { position: absolute; right: 24px; bottom: 24px; background: white; padding: 10px; width: 44px; height: 44px; border-radius: 50%; }
+  dialog {
+    margin: auto;
+    background: transparent;
+    color: white;
+    padding-block: 56px;
+    overflow: visible;
+  }
+  dialog::backdrop { background: #09090bef; }
+  dialog img { max-height: 70dvh; max-width: 94vw; width: auto; border-radius: 10px; }
+  dialog button { padding: 10px; border-radius: 50%; background: #333338; }
+  dialog button:hover { background: var(--accent); }
+  dialog > button { position: absolute; top: 0; right: 0; }
+  dialog [aria-live] { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px; }
+  .demo-scroll { max-width: 94vw; overflow: auto; max-height: 76dvh; }
+  .demo, .demo-scroll { container-type: inline-size; }
+  .demo-scroll { width: min(94vw, 140dvh); }
+  .demo-scroll .sample { min-width: 740px; font-size: max(11px, 1.52cqw); }
+  .sample {
+    display: grid;
+    grid-template-columns: 20% 1fr;
+    font-size: 1.52cqw;
+    line-height: 1.35;
+    border-radius: 1em;
+    overflow: hidden;
+    text-align: left;
+    background: #0e1110;
+    color: #eef2f0;
+  }
+  .sample img { max-height: none; max-width: 100%; width: 100%; object-fit: cover; border-radius: .6em; }
+  .sidebar { background: #171b1a; border-right: 1px solid #29302e; padding: 1em; color: #aab6b2; }
+  .sidebar b, .sidebar span { display: flex; align-items: center; gap: .75em; padding: .7em 1em; border-radius: 3em; }
+  .sidebar b { font-size: 1.5em; color: white; padding: .35em .3em; gap: .35em; letter-spacing: -.05em; }
+  .sidebar b img { width: 1.25em; border-radius: 0; }
+  .sidebar svg { width: 1.15em; height: 1.15em; }
+  .sidebar .selected { background: #20312e; color: #5ec8b8; font-weight: 600; }
+  .sidebar .upload, .library b span { background: #5ec8b8; color: #06201c; font-weight: 600; }
+  .sidebar .upload { margin: 1.4em 0; justify-content: center; }
+  .library { padding: 1em 1.8em 1.6em; font-weight: 650; }
+  .library b { display: flex; justify-content: space-between; align-items: center; font-size: 2em; letter-spacing: -.05em; margin-bottom: .6em; }
+  .library b span { font-size: .46em; padding: .8em 1.4em; border-radius: 3em; letter-spacing: normal; }
+  .library:has(.timeline) b span { background: #222827; color: white; }
+  .timeline span { display: grid; grid-template-columns: 56fr 44fr; gap: .4em; margin-top: .6em; }
+  .timeline span:first-child { margin-bottom: 1.2em; }
+  .timeline span:last-child { grid-template-columns: 32fr 68fr; }
+  .timeline img { height: 13em; }
+  .timeline span:last-child img:first-child { object-position: 50% 34%; }
+  .covers { display: grid; grid-template-columns: repeat(3, 12em); padding: .8em 1em 0; gap: 1.8em 4em; }
+  .covers span { position: relative; }
+  .covers img, .covers span::before { aspect-ratio: 1; border: .38em solid #3d4643; border-radius: 1em; position: relative; margin-bottom: 1em; }
+  .covers span::before { content: ""; position: absolute; width: 100%; rotate: -8deg; left: -.65em; background: #242b29; }
+  .sample small { display: block; color: #aab6b2; font-weight: 400; }
+
+  /* ── FEATURES ── */
+  .feature { display: flex; gap: 22px; }
+  .feature + .feature { margin-top: 32px; }
+  .feature svg { color: var(--accent); margin-top: 5px; flex: none; }
+  h3 { font-size: 23px; font-weight: 610; letter-spacing: -.03em; }
+  .feature p, details p { font-size: 17px; }
+
+  /* ── DEVICES ── */
+  .spread { grid-template-columns: 1fr 1fr; align-items: center; padding-block: 32px; }
+  .spread img { width: 100%; aspect-ratio: 1.18; object-fit: cover; border-radius: 20px; }
+
+  /* ── SECURITY ── */
+  .reverse img { order: 1; }
+
+  /* ── HOW IT WORKS ── */
+  .guide { align-items: center; }
+  .storage { padding-block: 0; align-items: center; }
+  .permission { background: #101011; color: white; padding: 7%; border-radius: 20px; }
+  .permission strong { font-size: 20px; font-weight: 550; }
+  .permission div { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; margin-top: 22px; }
+  .permission svg:last-child { background: #a8c7fa; color: #102744; border-radius: 3px; padding: 2px; box-shadow: 0 0 0 7px #a8c7fa26; }
+  figcaption { color: #595961; margin-top: 16px; }
+  .guide ol { margin-top: 26px; }
+  .guide ol { list-style: decimal; padding-left: 26px; font-size: 18px; }
+  .guide li { padding-left: 8px; margin-bottom: 14px; }
+  .guide li::marker { color: var(--accent); }
+
+  /* ── FAQ ── */
+  #faq a { display: inline-block; margin-top: 18px; text-decoration: underline; text-underline-offset: 4px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { display: flex; align-items: center; justify-content: space-between; font-size: 20px; font-weight: 560; gap: 16px; padding: 20px 0; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { flex: none; }
+  details[open] svg { transform: rotate(45deg); }
+  details p { margin-bottom: 22px; }
+
+  /* ── CTA ── */
+  .closing { background: #def3ed; text-align: center; padding: 90px 6%; }
+  /* ── FOOTER ── */
+  footer { padding-block: 36px; }
+  small { color: #595961; }
+
+  /* ── Responsive ── */
+  @media (max-width: 960px) {
+    .memo-links { margin: 0; gap: 20px; }
+    .intro p { font-size: 18px; }
+    .prints button:nth-child(2), .prints button:nth-child(4) { top: 24vw; }
+    .demo { width: 88%; }
+  }
+  @media (max-width: 780px) {
+    nav { padding-block: 12px; gap: 8px; }
+    nav .memo-links { display: none; }
+    .memo-brand { font-size: 24px; }
+    .memo-brand img { width: 29px; }
+    .account { gap: 14px; font-size: 14px; }
+    .account .pill { padding: 9px 15px; }
+    .intro { padding-top: 44px; }
+    h1 { font-size: 12vw; }
+    .intro p { max-width: min(88%,420px); margin-top: 26px; font-size: 17px; }
+    .primary { font-size: 16px; margin-top: 22px; padding: 13px 21px; }
+    .prints { display: flex; align-items: center; justify-content: center; margin-top: 42px; }
+    .prints button:nth-child(n) { position: relative; inset: auto; width: 26%; aspect-ratio: .9; margin: 0 -1%; }
+    .prints button:nth-child(even) { top: 10px; }
+    .demo { width: 94%; padding: 4px; border-radius: 13px; }
+    .view-switch { margin-top: 44px; }
+    .demo > svg { bottom: 12px; right: 12px; width: 32px; height: 32px; padding: 7px; }
+    .split, .spread { grid-template-columns: 1fr; gap: 28px; }
+    .reverse img { order: 0; }
+    .spread { padding-block: 24px; }
+    .spread img { aspect-ratio: 1.45; }
+    .guide ol, summary, p { font-size: 18px; }
+    footer { flex-direction: column; gap: 16px; }
+  }
+
+  /* ── Animations ── */
+  @media (prefers-reduced-motion: reduce) {
+    .pill, .prints button { transition: none; }
+  }
+}
